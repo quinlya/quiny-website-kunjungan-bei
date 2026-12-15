@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website edukasi kunjungan sekolah ke Bursa Efek Indonesia.">
+  <title>Kunjungan Edukasi BEI | Kenali Pasar Modal</title>
+  <style>
+    :root{--navy:#0b1f3a;--blue:#123d68;--gold:#e5b95c;--ink:#18283b;--muted:#66758a;--paper:#f5f8fc;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.96);backdrop-filter:blur(12px);color:white;box-shadow:0 5px 22px #07182b22}
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900}
+    .nav-links{display:flex;gap:25px;align-items:center;font-size:14px;color:#dce6f2}
+    .nav-links a:hover{color:var(--gold)}
+    .menu-btn{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#091a31 0%,#123d68 65%,#1c557d 100%);color:white;padding:92px 0 100px}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:480px;height:480px;right:-100px;top:-180px}
+    .hero:after{width:330px;height:330px;right:90px;top:70px}
+    .hero-content{position:relative;z-index:1;max-width:720px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-1.8px;margin-bottom:22px}
+    h1 span{color:var(--gold)}
+    .hero p{font-size:17px;color:#d6e2ef;max-width:610px;margin-bottom:30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:9px;font-weight:750;font-size:14px;transition:.2s;border:1px solid transparent}
+    .btn-primary{background:var(--gold);color:var(--navy)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0003}
+    .btn-outline{border-color:#ffffff66;color:white}
+    .btn-outline:hover{background:#ffffff16}
+    .hero-note{margin-top:48px;display:flex;gap:26px;flex-wrap:wrap;color:#c6d5e5;font-size:13px}
+    .hero-note strong{color:white;display:block;font-size:15px}
+    section{padding:78px 0}
+    .section-head{max-width:650px;margin-bottom:35px}
+    .kicker{font-size:12px;color:#a77b25;font-weight:850;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:10px}
+    h2{font-size:clamp(28px,4vw,40px);line-height:1.2;color:var(--navy);letter-spacing:-.8px;margin-bottom:13px}
+    .section-head p{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+    .about-copy p{color:var(--muted);margin:14px 0}
+    .info-panel{background:var(--navy);color:white;padding:30px;border-radius:18px;box-shadow:0 18px 40px #0b1f3a20}
+    .info-panel .big{font-size:42px;color:var(--gold);font-weight:850;line-height:1}
+    .info-panel h3{font-size:20px;margin:14px 0 8px}
+    .info-panel p{color:#cbd7e5;font-size:14px}
+    .pill-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+    .pill{border:1px solid #ffffff35;color:#e3ebf4;padding:7px 11px;border-radius:30px;font-size:12px}
+    .steps-section{background:#edf2f8}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{background:white;padding:25px;border-radius:15px;border:1px solid #e6ebf2;box-shadow:0 8px 25px #122c4a08}
+    .step-num{width:38px;height:38px;border-radius:11px;background:#fff4d9;color:#936a1b;display:grid;place-items:center;font-weight:900;margin-bottom:17px}
+    .step h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+    .step p{font-size:14px;color:var(--muted)}
+    .referral{background:linear-gradient(120deg,#102d50,#0b1f3a);color:white;border-radius:20px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .referral h2{color:white;margin-bottom:8px}
+    .referral p{color:#c9d6e5;max-width:560px;font-size:14px}
+    .code-wrap{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px dashed #e5b95c99;padding:10px 10px 10px 17px;border-radius:12px;flex-shrink:0}
+    .code{font-size:18px;font-weight:850;letter-spacing:1px;color:var(--gold)}
+    .copy-btn{border:0;background:var(--gold);color:var(--navy);padding:10px 13px;border-radius:8px;font-weight:800;cursor:pointer}
+    .copy-btn:hover{filter:brightness(1.06)}
+    .notice{font-size:12px!important;margin-top:12px;color:#aebfd1!important}
+    .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .tip{padding:24px;background:white;border-radius:14px;border:1px solid #e8edf4}
+    .tip-icon{font-size:25px;margin-bottom:12px}
+    .tip h3{font-size:16px;color:var(--navy);margin-bottom:7px}
+    .tip p{font-size:14px;color:var(--muted)}
+    .cta{background:#eaf0f7;padding:55px 0;text-align:center}
+    .cta p{color:var(--muted);max-width:650px;margin:0 auto 22px}
+    footer{background:#07182b;color:#aebdd0;padding:28px 0;font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-inner strong{color:white}
+    @media(max-width:800px){.nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--navy);padding:20px 5%;flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.menu-btn{display:block}.about-grid{grid-template-columns:1fr}.steps,.tips{grid-template-columns:1fr 1fr}.referral{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){.hero{padding:70px 0 75px}.hero-note{gap:16px}.steps,.tips{grid-template-columns:1fr}section{padding:60px 0}.referral{padding:26px}.code-wrap{width:100%;justify-content:space-between}.code{font-size:15px}}
+ .gallery-foto {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.gallery-foto img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .gallery-foto {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#beranda"><span class="brand-mark">BEI</span><span>EDUKASI PASAR MODAL</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a><a href="#tentang">Tentang BEI</a><a href="#panduan">Panduan</a><a href="#referral">Kode Referral</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Kegiatan edukasi sekolah</div>
+        <h1>Mengenal Dunia <span>Pasar Modal</span></h1>
+        <p>Belajar lebih dekat tentang Bursa Efek Indonesia, mengenal investasi, dan memahami peran pasar modal dalam perekonomian Indonesia.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#panduan">Lihat Panduan IDX Mobile</a>
+          <a class="btn btn-outline" href="#tentang">Kenali BEI</a>
+        </div>
+        <div class="hero-note">
+          <div><strong>Belajar</strong>Kenali pasar modal</div>
+          <div><strong>Eksplorasi</strong>Pelajari IDX Mobile</div>
+          <div><strong>Berpartisipasi</strong>Ikuti arahan kunjungan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <div class="kicker">Tentang kunjungan</div>
+        <h2>Mengubah rasa ingin tahu menjadi wawasan</h2>
+        <p>Kunjungan edukasi ke Bursa Efek Indonesia (BEI) merupakan kesempatan untuk mengenal bagaimana pasar modal bekerja dan memahami berbagai aktivitas yang berkaitan dengan perdagangan efek di Indonesia.</p>
+        <p>Melalui kegiatan ini, siswa diharapkan memperoleh pengetahuan dasar mengenai investasi, memahami pentingnya literasi keuangan, serta mengenal informasi pasar modal melalui sumber yang tepat.</p>
+      </div>
+      <div class="info-panel">
+        <div class="big">BEI</div>
+        <h3>Bursa Efek Indonesia</h3>
+        <p>Tempat penyelenggaraan perdagangan efek di Indonesia serta salah satu sumber pembelajaran untuk mengenal pasar modal.</p>
+        <div class="pill-row"><span class="pill">Literasi keuangan</span><span class="pill">Pasar modal</span><span class="pill">Edukasi investasi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section" id="panduan">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Panduan peserta</div>
+        <h2>Persiapkan IDX Mobile</h2>
+        <p>Ikuti arahan sekolah untuk menggunakan aplikasi IDX Mobile sebagai media pembelajaran selama kegiatan kunjungan.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="step-num">01</div><h3>Unduh aplikasi</h3><p>Unduh aplikasi IDX Mobile melalui toko aplikasi resmi di ponsel kamu.</p></article>
+        <article class="step"><div class="step-num">02</div><h3>Buka Edit Profile</h3><p>Buka aplikasi, tekan ikon tiga garis di pojok kiri atas, lalu pilih menu <b>Edit Profile</b>.</p></article>
+        <article class="step"><div class="step-num">03</div><h3>Masukkan referral</h3><p>Masukkan kode referral <b>KUNJUNGANBEI</b> pada kolom yang tersedia.</p></article>
+        <article class="step"><div class="step-num">04</div><h3>Lengkapi profil</h3><p>Periksa dan lengkapi kolom profil yang masih kosong sesuai arahan guru.</p></article>
+        <article class="step"><div class="step-num">05</div><h3>Simpan perubahan</h3><p>Tekan tombol <b>Save Changes</b> untuk menyimpan perubahan profil.</p></article>
+        <article class="step"><div class="step-num">06</div><h3>Siap belajar</h3><p>Pastikan aplikasi dapat dibuka dan ikuti arahan pendamping selama kunjungan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="referral">
+    <div class="container">
+      <div class="referral">
+        <div>
+          <div class="kicker">Kode peserta kunjungan</div>
+          <h2>Gunakan kode referral ini</h2>
+          <p>Masukkan kode berikut pada kolom referral di menu Edit Profile aplikasi IDX Mobile, sesuai instruksi kegiatan.</p>
+          <p class="notice">Pastikan kamu menggunakan aplikasi resmi dan hanya mengisi data yang diperlukan.</p>
+        </div>
+        <div class="code-wrap"><span class="code" id="refCode">KUNJUNGANBEI</span><button class="copy-btn" id="copyBtn">Salin kode</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Yang perlu diingat</div>
+        <h2>Belajar dengan aman dan bijak</h2>
+        <p>Gunakan kesempatan kunjungan untuk bertanya, mengamati, dan memahami materi yang disampaikan.</p>
+      </div>
+      <div class="tips">
+        <article class="tip"><div class="tip-icon">📘</div><h3>Pahami sebelum mencoba</h3><p>Pelajari istilah dasar pasar modal dan catat hal-hal penting selama pemaparan.</p></article>
+        <article class="tip"><div class="tip-icon">🔐</div><h3>Jaga data pribadi</h3><p>Jangan membagikan kata sandi, PIN, atau kode OTP kepada siapa pun.</p></article>
+        <article class="tip"><div class="tip-icon">💡</div><h3>Ingat risiko investasi</h3><p>Investasi memiliki risiko. Kunjungan ini bertujuan untuk edukasi, bukan ajakan membeli produk investasi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="kicker">Siap mengikuti kunjungan?</div>
+      <h2>Kenali pasar modal, perluas wawasan.</h2>
+      <p>Persiapkan aplikasi sesuai instruksi, datang tepat waktu, dan manfaatkan kegiatan untuk mendapatkan pengalaman belajar yang bermanfaat.</p>
+      <a class="btn btn-primary" href="#beranda">Kembali ke atas</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>EDUKASI PASAR MODAL</strong><br>Website informasi kegiatan kunjungan edukasi BEI.</div>
+    <div>Materi informasi untuk keperluan pembelajaran sekolah.</div>
+  </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const code = document.getElementById('refCode').textContent;
+    const button = document.getElementById('copyBtn');
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Tersalin!';
+    } catch {
+      button.textContent = code;
+    }
+    setTimeout(() => button.textContent = 'Salin kode', 1800);
+  });
+</script>
+<section id="dokumentasi" class="steps-section">
+    <div class="container">
+        <h2>Galeri Foto Kunjungan BEI</h2>
+
+        <div class="gallery-foto">
+            <img src="assets/IMG_20261119_075931_642.jpg">
+            <img src="assets/IMG_20261119_075951_631.jpg">
+            <img src="assets/IMG_20261119_093416_118 (1).jpg">
+            <img src="assets/WhatsApp Image 2026-12-08 at 22.50.14.jpeg">
+            <img src="assets/WhatsApp Image 2026-12-08 at 22.50.19.jpeg">
+               <div style="margin-top:40px; text-align:center;">
+            <h2>Video Kunjungan BEI</h2>
+
+            <video controls width="100%" style="max-width:750px; border-radius:12px;">
+                <source src="assets/VID_20261119_075901.mp4" type="video/mp4">
+            </video>
+        </div>
+</section>
+</body>
+</html>
